@@ -1,0 +1,53 @@
+/* C00 Components: the base every component site is drawn on. */
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;800;900&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap");
+@import url("https://s.w.org/wp-includes/css/dashicons.min.css");
+:root{
+  --paper:#FFFFFF;
+  --ink:#060505;
+  --accent:#017AB7;
+  --highlight:#077CAD;
+  --tint:#ECF2FE;
+  --line:#CDD6EE;
+  --muted:#66768F;
+  --dark:#141821;
+  --dark-ink:#F4F5F8;
+  --font-display:'Big Shoulders Display',sans-serif;
+  --font-body:'Hanken Grotesk',sans-serif;
+  --radius:16px;
+  --page-max:1440px;
+  --gutter:80px;
+  --gutter-mobile:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:hover{opacity:.85}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:-.015em;margin:0}
+.view-mobile{display:none}
+@media (max-width:767px){.view-desktop{display:none}.view-mobile{display:block}}
+/* Layout styles are inline in each page. Every top-level block carries data-block. */
+
+:root{--on-accent:#FFFFFF}
+
+:root{--hw:800;}
+
+@media (max-width:1000px){[data-aiw-n]{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+:root{--sp1:8px;--sp2:16px;--sp3:32px;--sp4:64px;--sp5:112px;--fs1:12px;--fs2:15px;--fs3:17px;--fs4:clamp(19px,1.6vw,22px);--fs5:clamp(24px,3vw,30px);--fs6:clamp(30px,4.4vw,56px)}
+
+section:is([data-aiw-bg="plain"],[data-aiw-bg="boxed"]):not([data-aiw-join="next"]):has(+ section:is([data-aiw-bg="plain"],[data-aiw-bg="boxed"]):not([data-aiw-join="prev"])){padding-bottom:56px!important}section:is([data-aiw-bg="plain"],[data-aiw-bg="boxed"]):not([data-aiw-join="next"]) + section:is([data-aiw-bg="plain"],[data-aiw-bg="boxed"]):not([data-aiw-join="prev"]){padding-top:56px!important}[data-aiw-kit="showcase"][data-aiw-join="prev"] img[style*="aspect-ratio:16/9"]{aspect-ratio:21/9!important}[data-aiw-logo] img{max-width:150px}@media (max-width:760px){section:is([data-aiw-bg="plain"],[data-aiw-bg="boxed"]):not([data-aiw-join="next"]):has(+ section:is([data-aiw-bg="plain"],[data-aiw-bg="boxed"]):not([data-aiw-join="prev"])){padding-bottom:32px!important}section:is([data-aiw-bg="plain"],[data-aiw-bg="boxed"]):not([data-aiw-join="next"]) + section:is([data-aiw-bg="plain"],[data-aiw-bg="boxed"]):not([data-aiw-join="prev"]){padding-top:32px!important}[data-aiw-kit="showcase"][data-aiw-join="prev"] img[style*="aspect-ratio:16/9"]{aspect-ratio:4/3!important}[data-aiw-kit="features"] img[style*="aspect-ratio:3/4"],[data-aiw-kit="features"] img[style*="aspect-ratio:4/5"]{aspect-ratio:4/3!important}[data-aiw-logo] img{max-width:96px!important;height:28px!important}header[data-block-variant] a[href="home.html"]{min-width:0;max-width:calc(100vw - 150px);overflow:hidden}.aiw-name-off{display:none!important}}
+
+[data-block-variant="process-zigzag-timeline"] div[style*="80px 1fr"]>span:first-child{grid-column:2;grid-row:1}[data-block-variant="process-zigzag-timeline"] div[style*="80px 1fr"]>span:first-child+div{grid-column:3;grid-row:1}section[data-aiw-row] a[style*="nowrap"]{white-space:normal!important;max-width:100%;text-align:center}section[data-aiw-row] :is(h1,h2,h3,p,li,a){overflow-wrap:break-word}@media (max-width:767px){header[data-block-variant] a[href="home.html"]>span{white-space:normal!important;min-width:0;overflow-wrap:anywhere;line-height:1.15}footer[data-block-variant] :is(div,span,a,p,li){min-width:0;overflow-wrap:anywhere}}[data-block-variant^="footer"] [data-field="hero.subhead"],[data-block-variant^="footer"] p{font-family:var(--font-body)!important;font-size:15px!important;font-weight:400!important;line-height:1.6!important;letter-spacing:normal!important;max-width:46ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+[data-aiw-v="2"] div[style*="flex-direction:column"]:has(> div:last-child > a[href]) > div:last-child:has(> a[href]){margin-top:auto}
+html :is(section[data-aiw-kit="hero"],section[data-aiw-kit="split"]) div[style*="flex-direction:column"] > div:last-child{margin-top:0!important}
+html :is(section[data-aiw-kit="hero"],section[data-aiw-kit="split"]) .aiw-row > .aiw-col > div{justify-content:center!important}
+header[data-block-variant="header-c-island"] > div{padding:10px 12px!important}
+header[data-block-variant="header-c-island"] > div:not(:has([data-field="cta"][style*="border-radius:999px"])){border-radius:calc(var(--rb,6px) + 10px)!important}
+[data-page] > header:is([data-block-variant="header-c-island"],[data-block-variant="header-c-float"],[data-block-variant="header-c-pill"]):has(+ section[data-aiw-kit="hero"][data-aiw-bg="photo"]){background:transparent!important;position:relative;z-index:5;margin-bottom:-78px;border-bottom:0!important}
+[data-page] > header:is([data-block-variant="header-c-island"],[data-block-variant="header-c-float"],[data-block-variant="header-c-pill"]) + section[data-aiw-kit="hero"][data-aiw-bg="photo"]{padding-top:calc(var(--sp5,112px) + 78px)!important}
+[data-page] > header:is([data-block-variant="header-c-island"],[data-block-variant="header-c-float"],[data-block-variant="header-c-pill"]):has(+ section[data-aiw-kit="hero"][data-aiw-bg="photo"]) > div{background:color-mix(in srgb,var(--paper) 90%,transparent)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 2px 14px rgba(0,0,0,.14)}
+[data-page] > header:is([data-block-variant="header-c-island"],[data-block-variant="header-c-float"],[data-block-variant="header-c-pill"]):not(:has(> div)):has(+ section[data-aiw-kit="hero"][data-aiw-bg="photo"]){background:color-mix(in srgb,var(--paper) 90%,transparent)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-bottom:12px!important;box-shadow:0 2px 14px rgba(0,0,0,.14)}
+@media (min-width:768px){section[data-aiw-kit="hero"]:has(.aiw-split) > .aiw-scrim,section[data-aiw-kit="hero"]:has([style*="text-align:left"] h1) > .aiw-scrim{background:linear-gradient(90deg,rgba(11,10,16,.60) 0%,rgba(11,10,16,.58) 55%,rgba(11,10,16,.2) 100%)!important}}section[data-aiw-bg="photo"] :is(h1,h2,h3,p){text-shadow:0 2px 3px rgb(0 0 0 / .3)}@media (min-width:1024px){section[data-aiw-kit="hero"][data-aiw-v="2"]{min-height:clamp(640px,75vh,800px);display:flex;flex-direction:column;justify-content:center}section[data-aiw-kit="hero"][data-aiw-v="2"] > div{width:100%}}section[data-aiw-kit="hero"] [style*="text-align:center"] h1{margin-left:auto;margin-right:auto}@media (min-width:768px) and (max-width:1023px){section[data-aiw-row]{padding-left:40px!important;padding-right:40px!important}}header[data-block-variant] a[href="home.html"]{white-space:nowrap;min-width:0}[data-aiw-v="2"] div[style*="--cp:"] > img:first-child:not([style*="border-radius:50%"]),[data-aiw-v="2"] div[style*="--cp:"] > a[data-aiw-pic]:first-child > img:not([style*="border-radius:50%"]){margin:calc(-1 * var(--cp)) calc(-1 * var(--cp)) 0!important;width:calc(100% + 2 * var(--cp))!important;max-width:none!important;border-radius:var(--r,var(--radius)) var(--r,var(--radius)) 0 0!important;object-fit:cover!important}[data-aiw-v="2"] div[style*="--cp:"][style*="border:1px"][style*="box-shadow"]{box-shadow:none!important}section[data-aiw-v="2"]:not([data-aiw-bg="plain"]):not([data-aiw-bg="white"]):not([data-aiw-bg="boxed"]) div[style*="--cp:"][style*="border:1px"][style*="background:"]{border-color:transparent!important}@media (min-width:1024px){header:is([data-block-variant="header-c-island"],[data-block-variant="header-c-float"],[data-block-variant="header-c-pill"]){padding-top:12px!important}}@media (min-width:768px) and (max-width:1023px){header[data-block-variant] span:has(> [data-aiw-logo]){white-space:nowrap!important;font-size:20px!important;max-width:none!important}header[data-block-variant="header-c-split"] [data-field="cta"]{display:none!important}header[data-block-variant] nav{gap:16px!important}}@media (max-width:767px){section[data-aiw-kit="hero"] div[style*="flex-wrap:wrap"] > div{flex:1 1 100%}section[data-aiw-kit="hero"] div[style*="flex-wrap:wrap"] > div > a{width:100%;justify-content:center;box-sizing:border-box}[data-block-variant^="footer"] a{min-height:44px;display:inline-flex;align-items:center}section[data-aiw-bg="boxed"]{padding-left:0!important;padding-right:0!important}section[data-aiw-bg="boxed"] > div{border-radius:0!important}}
